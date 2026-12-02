@@ -1,0 +1,8 @@
+cat > .dockerignore << 'EOF'
+**/bin
+**/obj
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.git
+EOF
