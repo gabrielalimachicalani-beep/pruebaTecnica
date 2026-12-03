@@ -28,4 +28,36 @@ public class IngresosController : ControllerBase
             return BadRequest(new { error = ex.Message });
         }
     }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(HistorialIngresosResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ObtenerHistorial([FromQuery] string usuarioId)
+    {
+        try
+        {
+            var historial = await _service.ObtenerHistorialAsync(usuarioId);
+            return Ok(historial);
+        }
+        catch (DomainException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost("buscar")]
+    [ProducesResponseType(typeof(HistorialIngresosResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Buscar(BuscarIngresosRequest request)
+    {
+        try
+        {
+            var historial = await _service.BuscarAsync(request);
+            return Ok(historial);
+        }
+        catch (DomainException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
 }

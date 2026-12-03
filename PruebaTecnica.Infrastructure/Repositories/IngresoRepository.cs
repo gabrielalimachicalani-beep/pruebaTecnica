@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PruebaTecnica.Application.Interfaces;
 using PruebaTecnica.Domain.Entities;
 using PruebaTecnica.Infrastructure.Persistence;
@@ -14,5 +15,23 @@ public class IngresoRepository : IIngresoRepository
     {
         _db.Ingresos.Add(ingreso);
         await _db.SaveChangesAsync();
+    }
+
+    public async Task<IReadOnlyList<Ingreso>> ObtenerPorRangoAsync(
+        string usuarioId, DateOnly? desde, DateOnly? hasta)
+    {
+        var query = _db.Ingresos
+            .AsNoTracking()
+            .Where(i => i.UsuarioId == usuarioId);
+
+        if (desde.HasValue)
+            query = query.Where(i => i.Fecha >= desde.Value);
+        if (hasta.HasValue)
+            query = query.Where(i => i.Fecha <= hasta.Value);
+
+        return await query
+            .OrderByDescending(i => i.Fecha)
+            .ThenBy(i => i.Id)
+            .ToListAsync();
     }
 }

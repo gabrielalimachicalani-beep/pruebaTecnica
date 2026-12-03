@@ -6,6 +6,7 @@ namespace PruebaTecnica.Domain.Entities;
 public class Ingreso
 {
     public Guid Id { get; private set; }
+    public string UsuarioId { get; private set; } = string.Empty;
     public decimal Monto { get; private set; }
     public string Descripcion { get; private set; } = string.Empty;
     public DateOnly Fecha { get; private set; }
@@ -14,8 +15,10 @@ public class Ingreso
 
     private Ingreso() { } // requerido por EF Core
 
-    public Ingreso(decimal monto, string descripcion, DateOnly fecha, string origen, Moneda moneda)
+    public Ingreso(string usuarioId, decimal monto, string descripcion, DateOnly fecha, string origen, Moneda moneda)
     {
+        if (string.IsNullOrWhiteSpace(usuarioId))
+            throw new DomainException("El usuario es obligatorio.");
         if (monto <= 0)
             throw new DomainException("El monto debe ser mayor a cero.");
         if (decimal.Round(monto, 2) != monto)
@@ -32,6 +35,7 @@ public class Ingreso
             throw new DomainException("La moneda solo puede ser Bolivianos o Dolares.");
 
         Id = Guid.NewGuid();
+        UsuarioId = usuarioId.Trim().ToLowerInvariant();
         Monto = monto;
         Descripcion = descripcion.Trim();
         Fecha = fecha;

@@ -15,6 +15,8 @@ public class AppDbContext : DbContext
         {
             e.ToTable("Ingresos");
             e.HasKey(x => x.Id);
+            e.Property(x => x.UsuarioId).HasMaxLength(50).IsRequired();
+            e.HasIndex(x => x.UsuarioId);
             e.Property(x => x.Monto).HasPrecision(18, 2);
             e.Property(x => x.Descripcion).HasMaxLength(200).IsRequired();
             e.Property(x => x.Origen).HasMaxLength(50).IsRequired();

@@ -1,0 +1,29 @@
+# fly.toml app configuration file generated for pruebatecnica-gentle-seastar-8487 on 2026-12-02T09:34:27-07:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'pruebatecnica-gentle-seastar-8487'
+primary_region = 'gru'
+
+[build]
+
+[env]
+  ConnectionStrings__Default = 'Data Source=/data/ingresos.db'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[mounts]]
+  source = 'data'
+  destination = '/data'
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1
