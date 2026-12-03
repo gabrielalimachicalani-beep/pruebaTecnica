@@ -18,6 +18,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IIngresoService, IngresoService>();
 builder.Services.AddScoped<ITipoCambioService, TipoCambioService>();
+builder.Services.AddScoped<IBalanceService, BalanceService>();
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default")!);
 
 var app = builder.Build();
