@@ -42,6 +42,17 @@ public class IngresoService : IIngresoService
         return ToHistorial(usuario, ingresos);
     }
 
+    public async Task<IngresoResponse?> ConsultarAsync(ConsultarIngresoRequest request)
+    {
+        if (request.Id == Guid.Empty)
+            throw new DomainException("El identificador del ingreso es obligatorio.");
+
+        var usuario = NormalizarUsuario(request.UsuarioId);
+        var ingreso = await _repository.ObtenerPorIdAsync(request.Id, usuario);
+
+        return ingreso is null ? null : ToResponse(ingreso);
+    }
+
     private static string NormalizarUsuario(string usuarioId)
     {
         if (string.IsNullOrWhiteSpace(usuarioId))

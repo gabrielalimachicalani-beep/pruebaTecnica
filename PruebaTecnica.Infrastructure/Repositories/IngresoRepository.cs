@@ -34,4 +34,9 @@ public class IngresoRepository : IIngresoRepository
             .ThenBy(i => i.Id)
             .ToListAsync();
     }
+
+    public async Task<Ingreso?> ObtenerPorIdAsync(Guid id, string usuarioId) =>
+        await _db.Ingresos
+            .AsNoTracking()
+            .FirstOrDefaultAsync(i => i.Id == id && i.UsuarioId == usuarioId);
 }

@@ -60,4 +60,24 @@ public class IngresosController : ControllerBase
             return BadRequest(new { error = ex.Message });
         }
     }
+
+    [HttpPost("consultar")]
+    [ProducesResponseType(typeof(IngresoResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Consultar(ConsultarIngresoRequest request)
+    {
+        try
+        {
+            var ingreso = await _service.ConsultarAsync(request);
+
+            return ingreso is null
+                ? NotFound(new { error = $"No se encontró el ingreso con identificador {request.Id}." })
+                : Ok(ingreso);
+        }
+        catch (DomainException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
 }
