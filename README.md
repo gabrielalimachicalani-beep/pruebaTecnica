@@ -294,6 +294,21 @@ Las pruebas unitarias usan xUnit y Moq. Cubren el balance consolidado:
 
 El tipo de cambio se simula con Moq. Así se reproducen los números exactos del enunciado sin depender de internet ni del valor real de la fuente.
 
+Adicionalmente:
+
+Hay unas 70 pruebas con xUnit y Moq, organizadas por capa:
+
+| Área | Qué verifican |
+|---|---|
+| Entidad `Ingreso` | Todas las reglas de validación: monto, fecha, moneda, usuario y textos obligatorios |
+| Servicio de ingresos | Registro, historial, rango de fechas y consulta por identificador, incluyendo el caso "no encontrado" |
+| Servicio de balance | Los dos ejemplos del enunciado (5692 BOB y 1350 USD), redondeo, validaciones y fallos del tipo de cambio |
+| Servicio de tipo de cambio | Consulta USD/BOB al proveedor y propagación de errores |
+| Cliente HexaRate | Respuesta válida, errores HTTP, JSON inválido, falta de conexión y tiempo agotado (sin internet, con un manejador HTTP simulado) |
+| Repositorio | Consultas reales sobre SQLite en memoria: filtro por usuario, rango de fechas inclusivo y orden |
+
+El tipo de cambio se simula para reproducir exactamente los números del enunciado (1 USD = 6.92 BOB) sin depender de internet.
+
 ## Despliegue
 
 La API se despliega en [Fly.io](https://fly.io) usando el `Dockerfile` de la raíz. La imagen se construye en los servidores de Fly.
@@ -324,3 +339,4 @@ fly logs
 - Reintentos con política de resiliencia (Polly) en la llamada a HexaRate.
 - PostgreSQL en lugar de SQLite para entornos con más de una instancia.
 - Mayor cobertura de pruebas (entidad, servicios, repositorio y cliente HTTP).
+
